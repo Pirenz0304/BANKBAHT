@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>BANKBAHT MEMBERS</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #0a0a0a;
+}
+
+/* หัวข้อ */
+h1 {
+  padding: 30px;
+  font-size: 30px;
+  letter-spacing: 3px;
+}
+
+h1 span {
+  color: #777;
+  font-size: 15px;
+}
+
+/* grid */
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px 40px;
+}
+
+/* การ์ด */
+.card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #111;
+  border-radius: 20px;
+  padding: 15px;
+  text-decoration: none;
+  color: white;
+  transition: 0.2s;
+  border: 1px solid #222;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  border: 1px solid #555;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.info {
+  flex: 1;
+}
+
+.role {
+  font-size: 10px;
+  color: #888;
+}
+
+.name {
+  font-weight: bold;
+}
+
+.link {
+  font-size: 12px;
+  color: #00aaff;
+}
+
+.status {
+  width: 8px;
+  height: 8px;
+  background: #00ff88;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 5px;
+}
+
+/* 🎵 PLAYER (เหมือนหน้าแรก) */
+.music-player {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  width: 60px;
+  height: 60px;
+  padding: 0;
+
+  background: none;
+  border-radius: 50%;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.music-player.active {
+  width: 280px;
+  border-radius: 15px;
+  background: rgba(0,0,0,0.7);
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+/* 💿 โลโก้ */
+.cover {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ตอนขยาย */
+.music-player.active .cover {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+}
+
+/* 💿 หมุน */
+.spin {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ซ่อนตอนย่อ */
+.music-player .info-player,
+.music-player button {
+  display: none;
+}
+
+/* โชว์ตอนขยาย */
+.music-player.active .info-player,
+.music-player.active button {
+  display: block;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+}
+
+button {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>MEMBERS <span>/ LEADERS</span></h1>
+
+<div class="container">
+
+<!-- 👉 (รายชื่อของคุณเหมือนเดิมทั้งหมด ผมตัดให้สั้นเฉยๆ) -->
+<a href="https://www.facebook.com/renz.bankbaht" target="_blank" class="card">
+  <img src="logoC.png" class="avatar">
+  <div class="info">
+    <div class="role">MEMBER</div>
+    <div class="name">Renz BANKBAHT <span class="status"></span></div>
+    <div class="link">Facebook</div>
+  </div>
+</a>
+
+<a href="https://www.facebook.com/kenz.alpha.2024" target="_blank" class="card">
+  <img src="logoC.png" class="avatar">
+  <div class="info">
+    <div class="role">MEMBER</div>
+    <div class="name">Kxnny Treethousand <span class="status"></span></div>
+    <div class="link">Facebook</div>
+  </div>
+</a>
+
+<a href="https://www.facebook.com/flex.bankbaht" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Flex Bankbaht <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/txro.bankbaht" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Tarox Bankbahtstyle <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/diamond.noble.526573" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Linda Bankbaht <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/lucas.bankbath" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Lucas Bankbaht <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/Groxxx11122" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Indra Bankbahtstyle <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/justhopeq" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Itshardtoforgetsomeonewho <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/jabjai.vincere" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Jubjai Vincere <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/bankbahtforever#" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Jayhope Bankbaht <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/highhot.threethousand" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Highhot Threethousand <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/jess.bankbaht" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Jess Threethousand <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/jubjub.bankbaht" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Kkhawpun Salmonn Teriyaki <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/profile.php?id=61562890326475" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Norasingh NakhonDara <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/scotch.threethousand" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">Scotch Threethousand <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+<a href="https://www.facebook.com/shetumpomhurt" target="_blank" class="card">
+    <img src="logoC.png" class="avatar">
+    <div class="info">
+      <div class="role">MEMBER</div>
+      <div class="name">shetumpomhurt <span class="status"></span></div>
+      <div class="link">Facebook</div>
+    </div>
+</a>
+
+
+</div>
+
+<!-- 🎵 PLAYER -->
+<div class="music-player" id="player" onclick="togglePlayer()">
+  <img src="aa.jpg" class="cover" id="cover">
+
+  <div class="info-player">
+    <div>SWEET Like Chocolate</div>
+
+    <input type="range" id="progress">
+
+    <div class="time">
+      <span id="current">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+
+    <input type="range" id="volume" min="0" max="1" step="0.01">
+  </div>
+
+  <button onclick="toggleMusic(event)" id="playBtn">▶</button>
+
+  <audio id="bgm">
+    <source src="Sweet.mp3.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const music = document.getElementById("bgm");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+const volume = document.getElementById("volume");
+const current = document.getElementById("current");
+const duration = document.getElementById("duration");
+const player = document.getElementById("player");
+const cover = document.getElementById("cover");
+
+// โหลดเวลา
+window.addEventListener("load", () => {
+  let savedTime = sessionStorage.getItem("time");
+  if (savedTime) music.currentTime = savedTime;
+
+  music.play().catch(()=>{});
+});
+
+// คลิกครั้งแรกให้เล่น
+document.body.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+
+// ขยาย
+function togglePlayer() {
+  player.classList.toggle("active");
+
+  if (player.classList.contains("active")) {
+    cover.classList.remove("spin");
+  } else if (!music.paused) {
+    cover.classList.add("spin");
+  }
+}
+
+// เล่น
+function toggleMusic(e) {
+  e.stopPropagation();
+
+  if (music.paused) {
+    music.play();
+    playBtn.innerText = "⏸";
+  } else {
+    music.pause();
+    playBtn.innerText = "▶";
+  }
+}
+
+// หมุนเฉพาะตอนย่อ
+music.addEventListener("play", () => {
+  if (!player.classList.contains("active")) {
+    cover.classList.add("spin");
+  }
+});
+
+music.addEventListener("pause", () => {
+  cover.classList.remove("spin");
+});
+
+// เวลา
+music.addEventListener("timeupdate", () => {
+  progress.value = (music.currentTime / music.duration) * 100 || 0;
+
+  current.innerText = formatTime(music.currentTime);
+  duration.innerText = formatTime(music.duration);
+
+  sessionStorage.setItem("time", music.currentTime);
+});
+
+progress.addEventListener("input", () => {
+  music.currentTime = (progress.value / 100) * music.duration;
+});
+
+volume.addEventListener("input", () => {
+  music.volume = volume.value;
+});
+
+function formatTime(time) {
+  if (isNaN(time)) return "0:00";
+  let min = Math.floor(time / 60);
+  let sec = Math.floor(time % 60);
+  if (sec < 10) sec = "0" + sec;
+  return min + ":" + sec;
+}
+
+volume.value = 0.5;
+music.volume = 0.5;
+</script>
+
+</body>
+</html>

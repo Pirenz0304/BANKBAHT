@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>BANKBAHT</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+
+  background: 
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+    url('logoC.png');
+  background-size: 100px;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  text-align: center;
+}
+
+h1 {
+  font-size: 40px;
+  letter-spacing: 8px;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.card {
+  width: 350px;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  width: 120px;
+}
+
+.btn {
+  margin-top: 30px;
+  padding: 12px 25px;
+  border-radius: 10px;
+  border: 1px solid #444;
+  color: white;
+  text-decoration: none;
+}
+
+/* 🎵 PLAYER */
+.music-player {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  width: 60px;
+  height: 60px;
+  padding: 0;
+
+  background: none;
+  border-radius: 50%;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.music-player.active {
+  width: 280px;
+  height: auto;
+  border-radius: 15px;
+  background: rgba(0,0,0,0.7);
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+/* 💿 โลโก้ */
+.cover {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ตอนขยาย */
+.music-player.active .cover {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+}
+
+/* 💿 หมุน */
+.spin {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* info */
+.info {
+  flex: 1;
+  font-size: 10px;
+}
+
+.music-player .info,
+.music-player button {
+  display: none;
+}
+
+.music-player.active .info,
+.music-player.active button {
+  display: block;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+}
+
+button {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>BANKBAHT</h1>
+<div class="subtitle">PORPHAUKMUENG</div>
+
+<div class="card">
+  <img src="logoD.png" class="logo">
+</div>
+
+<a href="gang.html" class="btn">WELCOME</a>
+
+<!-- 🎵 PLAYER -->
+<div class="music-player" id="player" onclick="togglePlayer()">
+  <img src="aa.jpg" class="cover" id="cover">
+
+  <div class="info">
+    <div>SWEET Like Chocolate</div>
+
+    <input type="range" id="progress">
+
+    <div class="time">
+      <span id="current">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+
+    <input type="range" id="volume" min="0" max="1" step="0.01">
+  </div>
+
+  <button onclick="toggleMusic(event)" id="playBtn">▶</button>
+
+  <audio id="bgm">
+    <source src="Sweet.mp3.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const music = document.getElementById("bgm");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+const volume = document.getElementById("volume");
+const current = document.getElementById("current");
+const duration = document.getElementById("duration");
+const player = document.getElementById("player");
+const cover = document.getElementById("cover");
+
+// โหลดเวลา
+window.addEventListener("load", () => {
+  let savedTime = sessionStorage.getItem("time");
+  if (savedTime) music.currentTime = savedTime;
+
+  music.play().catch(()=>{});
+});
+
+// คลิกครั้งแรกให้เล่น
+document.body.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+
+// ขยาย player
+function togglePlayer() {
+  player.classList.toggle("active");
+
+  if (player.classList.contains("active")) {
+    cover.classList.remove("spin"); // ❌ หยุดหมุนตอนขยาย
+  } else if (!music.paused) {
+    cover.classList.add("spin"); // ✅ กลับมาหมุนตอนย่อ
+  }
+}
+
+// ปุ่มเล่น
+function toggleMusic(e) {
+  e.stopPropagation();
+
+  if (music.paused) {
+    music.play();
+    playBtn.innerText = "⏸";
+  } else {
+    music.pause();
+    playBtn.innerText = "▶";
+  }
+}
+
+// 💿 หมุนเฉพาะตอนย่อ
+music.addEventListener("play", () => {
+  if (!player.classList.contains("active")) {
+    cover.classList.add("spin");
+  }
+});
+
+music.addEventListener("pause", () => {
+  cover.classList.remove("spin");
+});
+
+// อัปเดตเวลา
+music.addEventListener("timeupdate", () => {
+  progress.value = (music.currentTime / music.duration) * 100 || 0;
+  current.innerText = formatTime(music.currentTime);
+  duration.innerText = formatTime(music.duration);
+
+  sessionStorage.setItem("time", music.currentTime);
+});
+
+// เลื่อนเพลง
+progress.addEventListener("input", () => {
+  music.currentTime = (progress.value / 100) * music.duration;
+});
+
+// เสียง
+volume.addEventListener("input", () => {
+  music.volume = volume.value;
+});
+
+function formatTime(time) {
+  if (isNaN(time)) return "0:00";
+  let min = Math.floor(time / 60);
+  let sec = Math.floor(time % 60);
+  if (sec < 10) sec = "0" + sec;
+  return min + ":" + sec;
+}
+
+volume.value = 0.5;
+music.volume = 0.5;
+</script>
+
+</body>
+</html>
